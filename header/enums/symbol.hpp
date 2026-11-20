@@ -8,7 +8,7 @@ enum class Symbol{
 //pamietaj ze enum nie moze miec metod, stand alone dlatego ponizej
 
 
-char getDisplayChar(Symbol symbol){
+inline char getDisplayChar(Symbol symbol){
     switch (symbol){
         case Symbol::X: return 'X';
         case Symbol::O: return 'O';
