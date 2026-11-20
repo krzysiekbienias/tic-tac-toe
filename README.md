@@ -1,4 +1,4 @@
-# <project_name>
+# tic-tac-toe
 
 ## Class diagram
 
