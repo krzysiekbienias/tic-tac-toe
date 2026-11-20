@@ -65,3 +65,5 @@ CHECKLIST_NOTES.md
 
 # clangd
 .cache/
+.claude/
+.cursor
