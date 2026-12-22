@@ -23,8 +23,9 @@ void Board::validatePosition(int row, int col) const{
 
 
 
-Cell Board:: getCell(int row,int cell) const{
-    return grid_[row][cell];
+Cell Board:: getCell(int row,int col) const{
+    validatePosition(row, col);
+    return grid_[row][col];
 }
 //tu np nie mozesz dac const bo zmienia pole klasy wiec nie jest statyczne
 void Board::placeSymbol(int row, int col, Symbol sym){
@@ -33,8 +34,18 @@ void Board::placeSymbol(int row, int col, Symbol sym){
         throw InvalidMoveException("Cell already occupied");
     }
     grid_[row][col].setSymbol(sym);
+    }
 
-    return; 
+bool Board::isFull()const{
+    for (int i = 0; i < size_; i++) {
+        for (int j = 0; j < size_; j++){
+            if(grid_[i][j].isEmpty()){
+                return false;//jak jeszcze jakis mamy eempty to nie nie jest full
+            }
+        }
+        
+    }
+    return true;
 }
 
-bool isEmpty();
+// bool Board::isCellEmpty(int row, int col) const;

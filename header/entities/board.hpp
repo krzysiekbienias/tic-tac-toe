@@ -22,11 +22,13 @@ class Board{
             }
         };
         
-        Cell getCell(int row,int cell) const;
+        Cell getCell(int row,int col) const;
         void printBoard();
         void placeSymbol(int row, int col, Symbol symbol);
 
-        bool isEmpty();
+        bool isFull()const; 
+
+        bool isCellEmpty(int row, int col) const;
 
         int getSize()const {
             return size_;
